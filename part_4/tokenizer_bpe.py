@@ -31,7 +31,7 @@ class BPETokenizer:
             files = [str(p)]
 
         tok = ByteLevelBPETokenizer()
-        tok.train(files=files, vocab_size=self.vocab_size, min_frequencey=2, special_tokens = self.special_tokens)
+        tok.train(files=files, vocab_size=self.vocab_size, min_frequency=2, special_tokens = self.special_tokens)
         self._tok = tok
 
     def save(self, out_dir: Union[str,Path]):
