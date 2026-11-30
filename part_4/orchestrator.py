@@ -16,8 +16,8 @@ if __name__ == "__main__":
 # 1- unit tests
 run("python -m pytest -q tests/test_tokenizer_bpe.py")
 run("python -m pytest -q tests/test_scheduler.py")
-run("python -m pytest - q tests/test_resume_shapes.py")
-
+run("python -m pytest -q tests/test_resume_shapes.py")
+print("\n Part 4 demo")
 #2 - optional demo (quick overfit on tiny file)
 if args.demo:
     run("python train.py --data ../part_2/tiny.txt --out runs/part4-demo --bpe --vocab_size 8000 --epochs 1 --steps 300 --batch_size 16 --block_size 128 --n_layer 2" \

@@ -1,7 +1,7 @@
 from __future__ import annotations
 import os
 from pathlib import Path
-from typing import ANy, Dict, Optional, Tuple
+from typing import Any, Dict, Optional, Tuple
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[1]/'part_3'))
 import time
@@ -25,7 +25,7 @@ def _log__hparams_tb(logger, args, total_steps):
             warmup_steps = args.warmup_steps, batch_size = args.batch_size, grad_accum = args.grad_accum_steps,
             mixed_precision = args.mixed_precision, steps = args.steps, epochs = args.epochs,
         )
-        logger.hparams(n,{"meta/total_steps": float(total_steps)})
+        logger.hparams(h,{"meta/total_steps": float(total_steps)})
     except Exception:
         pass
 
@@ -242,6 +242,8 @@ def save_checkpoint(model, optimizer, scheduler, amp, step: int, out_dir: str,
     if hasattr(model, "config"):
         cfg_obj = model.config
         cfg = dict(cfg_obj) if isinstance(cfg_obj, dict) else getattr(cfg_obj, "__dict__", None) or _extract_config_from_model(model)
+    else:
+        cfg = config if config is not None else _extract_config_from_model(model)
 
     torch.save({
         "model": model.state_dict(),
