@@ -2,10 +2,23 @@ import argparse, pathlib, subprocess, sys, shlex
 
 ROOT = pathlib.Path(__file__).resolve().parent
 
+# def run(cmd: str):
+#     print(f"\n>>> {cmd}")
+#     res = subprocess.run(shlex.split(cmd), cwd=ROOT)
+#     if res.returncode !=0:
+#         sys.exit(res.returncode)
+
 def run(cmd: str):
-    print(f"\n>>> {cmd}")
-    res = subprocess.run(shlex.split(cmd), cwd=ROOT)
-    if res.returncode !=0:
+    parts = shlex.split(cmd)
+
+    if parts[0] == "python":
+        parts[0] = sys.executable
+
+    print(f"\n>>> {subprocess.list2cmdline(parts)}")
+
+    res = subprocess.run(parts, cwd=ROOT)
+
+    if res.returncode != 0:
         sys.exit(res.returncode)
 
 if __name__ == "__main__":

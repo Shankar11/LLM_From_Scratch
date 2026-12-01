@@ -197,9 +197,9 @@ def main():
                     _maybe_log_attention(logger, model, xb, step, every=100)
                     _log_samples_tb(logger, model, tok, xb, device, step, max_new_tokens=64)
 
-                #--final save -- 
-                atomic_save_all(model, optim, sched, amp, step, out_dir, tok_dir, args.keep_last_k, cfg_build)
-                print(f"Saved checkpoint to {out_dir}/model_last.pt")
+    #--final save -- 
+    atomic_save_all(model, optim, sched, amp, step, out_dir, tok_dir, args.keep_last_k, cfg_build)
+    print(f"Saved checkpoint to {out_dir}/model_last.pt")
 
     
 if __name__ == '__main__':

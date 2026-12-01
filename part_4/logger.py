@@ -34,8 +34,9 @@ class TBLogger(NoopLogger):
         run_dir = Path(out_dir) / run_name
         run_dir.mkdir(parents=True, exist_ok=True)
         try:
-            from torch.utils.tensorboard import SUmmaryWriter
-            self.w = SUmmaryWriter(log_dir = str(run_dir), flush_secs=flush_secs)
+            from torch.utils.tensorboard import SummaryWriter
+            self.w = SummaryWriter(log_dir = str(run_dir), flush_secs=flush_secs)
+            print(f"[TBLogger] TensorBoard initialized: {run_dir}")
         except Exception as e:
             print(f"[TBLogger] TensorBoard not available: {e}. Logging disabled")
         self._auto_hist_max_elems = 2048
