@@ -16,7 +16,7 @@ def _is_tb(logger) -> bool:
     return getattr(logger, "w", None) is not None
 
 #checkpointing._log_hparams_tb
-def _log__hparams_tb(logger, args, total_steps):
+def _log_hparams_tb(logger, args, total_steps):
     if not _is_tb(logger): return
     try:
         h = dict(
@@ -52,12 +52,12 @@ def _maybe_log_graph_tb(logger, model, xb, yb):
 def _log_model_stats(logger, model, step: int, do_hists:bool = False):
     if not _is_tb(logger): return
     try:
-        params = [p for p in model.parameters() if p.required_grad]
+        params = [p for p in model.parameters() if p.requires_grad]
         total_param_norm = torch.norm(torch.stack([p.detach().norm(2) for p in params]),2).item()
         grads = [p.grad for p in params if p.grad is not None]
         total_grad_norm = float('nan')
         if grads:
-            total_grad_norm = torch.norm(torch.stack([g.detach().norm(2) for p in params]),2).item()
+            total_grad_norm = torch.norm(torch.stack([g.detach().norm(2) for g in grads]),2).item()
         logger.log(step=step, **{
             "train/param_global_l2": total_param_norm,
             "train/grad_global_l2": total_grad_norm,
@@ -95,7 +95,7 @@ def _maybe_log_attention(logger, model, xb, step: int, every: int=100):
                 attn = blk.attn
                 # Project to Q/K/V exactly like the module (pre-RoPE for simplicity)
                 q = attn.wq(h).view(B,T,attn.n_head, attn.d_head).transpose(1,2) # (B,H,T,D)
-                k = attn.wk(h).view(B,T,attn.n_kv_head, attn.d_head).transpose(1,2) #(B,H,T,D)
+                k = attn.wk(h).view(B,T,attn.n_kv_head, attn.d_head).transpose(1,2) #(B,Hk,T,D)
                 v = attn.wv(h).view(B,T,attn.n_kv_head, attn.d_head).transpose(1,2) #(B, Hk, T,D)
 
                 #Take a tiny slice to keep logs light
@@ -171,7 +171,7 @@ def _extract_config_from_model(model) -> dict:
         try:
             from swiglu import SwiGLU # optional
         except Exception:
-            class SWiGLU: pass
+            class SwiGLU: pass
 
         cfg["vocab_size"] = int(tok_emb.num_embeddings)
         cfg["block_size"] = int(getattr(model, "block_size", 0) or 0)
@@ -216,7 +216,7 @@ def _verify_model_matches(model, cfg:Dict[str, Any]) -> Tuple[bool, str]:
         "n_head": cfg.get("n_head"),
         "n_embd" : cfg.get("n_embd"),
         "vocab_size" : cfg.get("vocab_size"),
-        "n_kv_cache" : cfg.get("n_kv_head", cfg.get("n_head")),
+        "n_kv_head" : cfg.get("n_kv_head", cfg.get("n_head")),
     }
     got = {
         "block_size" : int(getattr(model, "block_size" , -1)),
@@ -249,7 +249,7 @@ def save_checkpoint(model, optimizer, scheduler, amp, step: int, out_dir: str,
         "model": model.state_dict(),
         "optimizer" : optimizer.state_dict() if optimizer is not None else None,
         "scheduler" : scheduler.state_dict() if hasattr(scheduler, "state_dict") else None,
-        "amp_sclaer": amp.scaler.state_dict() if amp and getattr(amp, "scaler", None) else None,
+        "amp_scaler": amp.scaler.state_dict() if amp and getattr(amp, "scaler", None) else None,
         "step" : int(step),
         "config": cfg, # <- always write config
         "version": "part4-v2",
@@ -267,22 +267,22 @@ def load_checkpoint(model, path:str, optimizer = None, scheduler=None, amp=None,
         ok ,msg = _verify_model_matches(model, cfg)
         if not ok:
             raise RuntimeError(msg + "\nRebuild the model with this config, or load with strict=False")
-        else:
-            # Legacy checkpoint without config: strongly encourage a rebuild step elsewhere
-            print("[compact] Warning: checkpoint has no config; cannot verify architecture.")
+    else:
+        # Legacy checkpoint without config: strongly encourage a rebuild step elsewhere
+        print("[compact] Warning: checkpoint has no config; cannot verify architecture.")
 
-        missing, unexpected = model.load_state_dict(ckpt["model"], strict=strict)
-        if strict and ( missing or unexpected):
-            raise RuntimeError(f"State dict mismatch:\n missing: {missing}\n unexpected: {unexpected}")
+    missing, unexpected = model.load_state_dict(ckpt["model"], strict=strict)
+    if strict and ( missing or unexpected):
+        raise RuntimeError(f"State dict mismatch:\n missing: {missing}\n unexpected: {unexpected}")
 
-        if optimizer is not None and ckpt.get("optimizer") is not None:
-            optimizer.load_state_dict(ckpt["optimizer"])
-        if scheduler is not None and ckpt.get("scheduler") is not None and hasattr(scheduler, "load_state_dict"):
-            scheduler.load_state_dict(ckpt["scheduler"])
-        if amp is not None and ckpt.get("amp_scaler") is not None and getattr(amp, "scaler", None):
-            amp.scaler.load_state_dict(ckpt["amp_scaler"])
+    if optimizer is not None and ckpt.get("optimizer") is not None:
+        optimizer.load_state_dict(ckpt["optimizer"])
+    if scheduler is not None and ckpt.get("scheduler") is not None and hasattr(scheduler, "load_state_dict"):
+        scheduler.load_state_dict(ckpt["scheduler"])
+    if amp is not None and ckpt.get("amp_scaler") is not None and getattr(amp, "scaler", None):
+        amp.scaler.load_state_dict(ckpt["amp_scaler"])
 
-        return ckpt.get("step", 0)
+    return ckpt.get("step", 0)
 
 #---- checkpoint / save utils ---------------#
 

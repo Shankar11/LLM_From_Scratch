@@ -17,7 +17,7 @@ from lr_scheduler import WarmupCosineLR
 from amp_accum import AmpGrad
 from checkpointing import(
     load_checkpoint,
-    _log__hparams_tb,
+    _log_hparams_tb,
     _maybe_log_graph_tb,
     _is_tb,
     _log_model_stats,
@@ -33,7 +33,7 @@ def run_cfg_from_args(args,vocab_size:int) -> dict:
     return dict(
         vocab_size = vocab_size,
         block_size = args.block_size,
-        n_layer = args.N_layer,
+        n_layer = args.n_layer,
         n_head = args.n_head,
         n_embd = args.n_embd,
         dropout = args.dropout,
@@ -48,7 +48,7 @@ def run_cfg_from_args(args,vocab_size:int) -> dict:
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--data', type=str, required=True)
-    p.add_argument('--out', type, default='runs/part4')
+    p.add_argument('--out', type=str, default='runs/part4')
 
     #tokenizer / model dims
     p.add_argument('--bpe', action = 'store_true', help = 'train and use a BPE tokenizer (recommended)')
@@ -63,7 +63,7 @@ def main():
     p.add_argument('--epochs', type=int, default = 1)
     p.add_argument('--steps', type=int, default = 300, help ='max optimizer steps for this run')
     p.add_argument('--lr', type=float, default = 3e-4)
-    p.add_argument('--warmpup_steps', type=int, default = 20)
+    p.add_argument('--warmup_steps', type=int, default = 20)
     p.add_argument('--mixed_precision', action = 'store_true')
     p.add_argument('--grad_accum_steps', type=int, default = 4)
 
@@ -166,7 +166,7 @@ def main():
     #train loop ----
     model.train()
     while step < args.steps:
-        for xb, yb in train_loaded:
+        for xb, yb in train_loader:
             if step >= args.steps: break
             if save_requested['flag']:
                 atomic_save_all(model, optim, sched, amp, step, out_dir, tok_dir, args.keep_last_k, cfg_build)
