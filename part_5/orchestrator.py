@@ -14,7 +14,7 @@ if __name__ == "__main__":
     args = p.parse_args()
 
     # 1. unit tests
-    run("python -m pytest -q tests/test_gate_shapes.py")
+    run("python -m pytest -q tests/test_gates_shape.py")
     run("python -m pytest -q tests/test_moe_forwar.py")
     run("python -m pytest -q tests/test_hybrid_block.py")
 
