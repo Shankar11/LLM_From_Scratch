@@ -3,7 +3,7 @@ import torch, torch.nn as nn
 from gating import TopKGate
 from experts import ExpertMLP
 
-class Moe(nn.Module):
+class MoE(nn.Module):
     """
     Mixture-of-Experts layer (token-wise top-k routing)
     IMplementation is single-GPU frienldy (loops over experts for clarity).

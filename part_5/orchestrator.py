@@ -15,7 +15,7 @@ if __name__ == "__main__":
 
     # 1. unit tests
     run("python -m pytest -q tests/test_gates_shape.py")
-    run("python -m pytest -q tests/test_moe_forwar.py")
+    run("python -m pytest -q tests/test_moe_forward.py")
     run("python -m pytest -q tests/test_hybrid_block.py")
 
     # 2. optional demo

@@ -1,9 +1,9 @@
 import torch
-from moe import Moe
+from moe import MoE
 
 def test_moe_forward_dims_and_grad():
     B,T,C = 2, 8, 32
-    moe = Moe(dim=C, n_expert=4, k=1)
+    moe = MoE(dim=C, n_expert=4, k=1)
     x = torch.randn(B, T, C, requires_grad=True)
     y, aux = moe(x)
     assert y.shape == x.shape
