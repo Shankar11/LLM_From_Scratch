@@ -1,4 +1,4 @@
-from collator_sft import SFTCOllator
+from collator_sft import SFTCollator
 from formatters import Example
 
 def test_masking_sets_prompt_to_ignore():
