@@ -34,7 +34,7 @@ class SFTCollator:
             try:
                 self.tok = BPETokenizer(vocab_size=8000)
                 if bpe_dir:
-                    self.toj.load(bpe_dir)
+                    self.tok.load(bpe_dir)
                     print(f"Loaded BPE tokenizer from {bpe_dir}")
                 else:
                     #weak ad-hoc training would belong elsewhere; for the demo we assume  Part 4 tokenizer exists
@@ -79,7 +79,7 @@ class SFTCollator:
             labels.append(y)
         #pad to block_size
         def pad_to(ids, val):
-            if len(ids) < self.block.size:
+            if len(ids) < self.block_size:
                 ids = ids + [val] * (self.block_size - len(ids))
             return ids[:self.block_size]
         x = torch.tensor([pad_to(s,2) for s in input_ids], dtype = torch.long)

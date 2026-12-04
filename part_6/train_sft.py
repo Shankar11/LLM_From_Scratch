@@ -16,7 +16,7 @@ from curriculum import LengthCurriculum
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--data', type=str, default='huggiunface', help= 'hugginface or path to local jsonl (unused in demo)')
+    p.add_argument('--data', type=str, default='huggingface', help= 'hugginface or path to local jsonl (unused in demo)')
     p.add_argument('--ckpt',type=str, required=False)
     p.add_argument('--out', type=str, default='runs/sft')
     p.add_argument('--steps', type=int,default=200)
@@ -65,7 +65,7 @@ def main():
         batch = cur[i:i+args.batch_size]
         if not batch:
             #restart curriculum 
-            #cur = list(LenghtCurriculum(tuples));
+            #cur = list(LengthCurriculum(tuples));
             i=0
             continue
         xb, yb = col.collate(batch)
