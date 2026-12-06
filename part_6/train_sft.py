@@ -78,7 +78,7 @@ def main():
         if step % 20 ==0:
             print(f"step {step}: loss={loss.item():.4f}")
 
-    Path(args.out). mkdir(parents=True, exist_ok=True)
+    Path(args.out).mkdir(parents=True, exist_ok=True)
     cfg = {
         "vocab_size": col.vocab_size,
         "block_size": args.block_size,

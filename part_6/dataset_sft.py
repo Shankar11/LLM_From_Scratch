@@ -5,7 +5,7 @@ import os
 import traceback
 
 try:
-    from dataset import load_dataset
+    from datasets import load_dataset
 except Exception:
     print("Couldn't import datasets. WIll use fallback data only.")
     load_dataset = None
@@ -41,7 +41,7 @@ def load_tiny_hf(split: str = "train[:200]", sample_dataset: bool = False) -> Li
         seeds = [
             ("First prime number", "2"),
             ("What are the three primary colors?", "red"),
-            ("Device name which points to direction?", "compass")
+            ("Device name which points to direction?", "compass"),
         ]
         items = [SFTItem(prompt=p, response=r) for p,r in seeds]
     return items
