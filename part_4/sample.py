@@ -79,7 +79,7 @@ def main():
         ids = tok.encode(args.prompt)
         if len(ids) ==0: ids = [10]
     else:
-        ids = [10] if args.prompt =='' else list(args.prompt.encode('-uyf-8'))
+        ids = [10] if args.prompt =='' else list(args.prompt.encode('-utf-8'))
     idx = torch.tensor([ids], dtype = torch.long, device=device)
 
     with torch.no_grad():

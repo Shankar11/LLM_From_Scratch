@@ -6,6 +6,6 @@ def test_masking_sets_prompt_to_ignore():
     text = "this is a tiny test.."
     x,y = col.collate([(text, "OK")])
     #All labels up to response marker should be -100
-    boundary = ("<s> \n### Instruction:\n" + text + "\n\n### Response:\n")
+    boundary = ("<s>\n### Instruction:\n" + text + "\n\n### Response:\n")
     #We dont have direct access to the tokenized boundary; just sanity check: some -100s present
     assert(y[0] == -100).sum() > 0

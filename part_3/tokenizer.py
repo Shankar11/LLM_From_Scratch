@@ -8,7 +8,7 @@ class ByteTokenizer:
     """
 
     def encode(self, s:str) ->torch.Tensor:
-        return torch.Tensor(list(s.encode('utf-8')), dtype=torch.long)
+        return torch.tensor(list(s.encode('utf-8')), dtype=torch.long)
 
     def decode(self, ids) -> str:
         if isinstance(ids, torch.Tensor):

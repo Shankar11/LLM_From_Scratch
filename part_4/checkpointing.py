@@ -190,7 +190,7 @@ def _extract_config_from_model(model) -> dict:
 
         #Dropout (if present)
         drop = getattr(attn, "dropout", None)
-        cfg["dropout"] = float(getattr(drop, "p ", 0.0)) if drop is not None else 0.0
+        cfg["dropout"] = float(getattr(drop, "p", 0.0)) if drop is not None else 0.0
 
         #Norm/FFN style
         cfg["use_rmsnorm"] = isinstance(getattr(model, "ln_f", None), nn.Identity)

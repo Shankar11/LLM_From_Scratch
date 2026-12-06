@@ -94,7 +94,7 @@ def main():
         "tokenizer_dir": None, #set a real path if you have a trained BPE dir
     }
     torch.save({'model': model.state_dict(), 'config': cfg}, str(Path(args.out)/'model_last.pt'))
-    print(f"Saved SFT checkpoint to {args.out}/ model_last.pt")
+    print(f"Saved SFT checkpoint to {args.out}/model_last.pt")
 
 if __name__ == '__main__':
     main()

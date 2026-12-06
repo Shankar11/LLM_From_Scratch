@@ -11,7 +11,7 @@ class TopKGate(nn.Module):
     Returns:
     (indices, weights, aux_loss) where
             indices: (S,k) long, expert ids for each token
-            weights: (s,k) float, gate weights (sum <= 1per token)
+            weights: (S,k) float, gate weights (sum <= 1per token)
             aux_loss: scalar load-balancing penalty
     """
 

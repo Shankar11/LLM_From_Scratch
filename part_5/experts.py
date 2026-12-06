@@ -17,7 +17,7 @@ class ExpertMLP(nn.Module):
             self.swiglu = True
         else:
             self.ff = nn.Sequential(
-                nn.Linear(dim, inner), nn.GELU(), nn.Liner(inner, dim), nn.Dropout(dropout)
+                nn.Linear(dim, inner), nn.GELU(), nn.Linear(inner, dim), nn.Dropout(dropout)
             )
             self.swiglu = False
     def forward(self, x):
