@@ -2,7 +2,7 @@ from __future__ import annotations
 from pathlib  import Path
 import torch
 
-class ByteDataset():
+class ByteDataset:
     """
     Holds raw bytes of a text file and yields (x,y) blocks for LM
     - block_size : sequence length (context window)
@@ -14,7 +14,7 @@ class ByteDataset():
         data = torch.tensor(list(data),dtype = torch.long)
         n = int(len(data) * split)
         self.train = data[:n]
-        self.val = data[:n]
+        self.val = data[n:]
         self.block_size = block_size
 
     def get_batch(self, which : str, batch_size: int, device: torch.device):

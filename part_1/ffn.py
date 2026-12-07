@@ -17,7 +17,7 @@ class FeedForward(nn.module):
         super().__init__()
         self.net = nn.Sequential(
             nn.Linear(d_model, mult*d_model),
-            nn.GELU,
+            nn.GELU(),
             nn.Linear(mult*d_model, d_model),
             nn.Dropout(dropout),
         )

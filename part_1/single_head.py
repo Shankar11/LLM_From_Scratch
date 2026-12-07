@@ -18,7 +18,7 @@ class SingleHeadSelfAttention(nn.Module):
         self.trace_shapes = trace_shapes
 
     def forward(self, x:torch.Tensor): # x: (B, T, d_model)
-        B, T, __ = x.shape
+        B, T, _ = x.shape
         q = self.q(x) # (B,T,d_k)
         k = self.k(x) # (B,T,d_k)
         v = self.v(x) # (B,T,d_k)

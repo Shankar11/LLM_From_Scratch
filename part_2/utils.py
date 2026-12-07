@@ -24,7 +24,7 @@ def top_k_top_p_filtering(logits: torch.Tensor, top_k: int | None , top_p: float
         #keep at least 1 token
         mask[..., 0] = False
         sorted_logits[mask] = float('-inf')
-        #scattered back
+        #scatter back
         filtered = torch.full_like(filtered, float('-inf'))
         filtered.scatter_(1, sorted_idx, sorted_logits)
 

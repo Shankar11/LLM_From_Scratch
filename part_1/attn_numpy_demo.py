@@ -55,7 +55,7 @@ mask = np.triu(np.ones((1,3,3),dtype=bool),k=1)
 attn_scores = np.where(mask, -1e9, attn_scores)
 
 #Softmax over last dim
-weights = np.exp(attn_scores - attn_scores.max(axis=1, keepdims=True))
+weights = np.exp(attn_scores - attn_scores.max(axis=-1, keepdims=True))
 weights = weights / weights.sum(axis=-1, keepdims = True)
 print("Weights shape: ", weights.shape, "\n Attention weights (causal)= \n", weights[0])
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 import torch
 
-class ByteTokenizer():
+class ByteTokenizer:
     """
     Ultra simple byte level tokenizer
     - encode(str) -> LongTensor [N]
