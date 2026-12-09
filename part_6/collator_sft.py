@@ -75,6 +75,11 @@ class SFTCollator:
             for t in range(len(y) - 1):
                 y[t] = ids[t+1]
             y[-1] = -100
+            # Mask instruction tokens
+            for t in range(max(0, n_prompt - 1)):
+                y[t] = -100
+
+
             input_ids.append(x)
             labels.append(y)
         #pad to block_size
