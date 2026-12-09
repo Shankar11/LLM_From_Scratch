@@ -34,7 +34,12 @@ def main():
 
     #load a tiny HF slice or fallback examples
     items = load_tiny_hf(split='train[:24]', sample_dataset= False)
-
+    if len(items) <= 3:
+        raise RuntimeError(
+            "Hugging Face dataset was not loaded. "
+            "Aborting SFT training to avoid training "
+            "on fallback examples."
+        )
     #print few samples
     print(f"Loaded {len(items)} SFT items. Few samples:")
     for it in items[:3]:
