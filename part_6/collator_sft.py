@@ -73,7 +73,7 @@ class SFTCollator:
             x = ids
             y = ids.copy()
             for t in range(len(y) - 1):
-                y[t] - ids[t+1]
+                y[t] = ids[t+1]
             y[-1] = -100
             input_ids.append(x)
             labels.append(y)
