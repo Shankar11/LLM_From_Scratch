@@ -46,7 +46,8 @@ def main():
     orig_len = idx.size(1)
     if hasattr(col, "tok") and hasattr(col.tok, "decode"):
         #decode full text or just the generated suffix; suffix is often clearer
-        generated = col.tok.decode(out_ids)
+        #generated = col.tok.decode(out_ids)
+        generated = col.tok.decode(out_ids[orig_len:])
         print(generated)
     else:
         generated = bytes(out_ids[orig_len:]).decode("utf-8", errors="ignore")
