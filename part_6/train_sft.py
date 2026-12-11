@@ -22,6 +22,7 @@ def main():
     p.add_argument('--steps', type=int,default=200)
     p.add_argument('--batch_size', type=int,default=8)
     p.add_argument('--block_size', type=int,default=256)
+    p.add_argument('--num_examples', type=int, default=24)
     p.add_argument('--n_layer', type=int,default=4)
     p.add_argument('--n_head', type=int,default=4)
     p.add_argument('--n_embd', type=int,default=256)
@@ -33,7 +34,7 @@ def main():
     device = torch.device('cuda' if torch.cuda.is_available() and not args.cpu else 'cpu')
 
     #load a tiny HF slice or fallback examples
-    items = load_tiny_hf(split='train[:24]', sample_dataset= False)
+    items = load_tiny_hf(split=f'train[:{args.num_examples}]', sample_dataset= False)
     if len(items) <= 3:
         raise RuntimeError(
             "Hugging Face dataset was not loaded. "
@@ -48,7 +49,7 @@ def main():
     #Curriculum over (prompt, response)
     tuples = [(it.prompt, it.response) for it in items]
     cur = list(LengthCurriculum(tuples))
-    print(cur)
+    #print(cur)
 
     #collator + model
     col = SFTCollator(block_size=args.block_size, bpe_dir=args.bpe_dir)
