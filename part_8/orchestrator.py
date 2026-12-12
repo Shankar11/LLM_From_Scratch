@@ -13,7 +13,7 @@ if __name__ == '__main__':
     args = p.parse_args()
 
     #1) unit tests
-    run("python -m pytest -q tests/test_ppo_poss.py")
+    run("python -m pytest -q tests/test_ppo_loss.py")
     run("python -m pytest -q tests/test_policy_forward.py")
 
     #2) optional demo(required SFT+RM checkpoints from parts 6 & 7)
