@@ -13,7 +13,7 @@ except Exception:
     _HAS_BPE = False
 sys.path.append(str(_P(__file__).resolve().parents[1]/'part_3'))
 try:
-    from tokenizer import ByteTOkenizer
+    from tokenizer import ByteTokenizer
 except Exception:
     ByteTokenizer = None
 
@@ -28,12 +28,12 @@ class PairCollator:
     Tokenize preference pairs into (pos, neg) input ids
     We format as the SFT template with the 'chosen' or rejected text as the Response
     """
-    def __int__(self, block_size:int = 256, bpe_dir:str | None = None, vocab_size: int | None = None):
+    def __init__(self, block_size:int = 256, bpe_dir:str | None = None, vocab_size: int | None = None):
         self.block_size = block_size
         self.tok = None
         if _HAS_BPE:
             try:
-                self.tok = ByteTokenizer(vocab_size= vocab_size or 8000)
+                self.tok = BPETokenizer(vocab_size= vocab_size or 8000)
                 if bpe_dir:
                     self.tok.load(bpe_dir)
             except Exception:
