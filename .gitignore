@@ -189,3 +189,4 @@ cython_debug/
 /part_6/runs/sft-demo
 /part_6/reports
 part_6/runs/sft-demo/model_last.pt
+part_6/runs/sft-demo/model_last.pt
