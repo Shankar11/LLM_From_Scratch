@@ -6,7 +6,7 @@ class RewardModel(nn.Module):
     Transformer encoder -> pooled representation -> scalar reward.
     Bidirectional encoder is fine for reward modeling (not used for generation)
     """
-    def __int__(self, vocab_size: int, block_size: int, n__layer: int = 4, n_head: int = 4, n_embd: int =256, dropout: float = 0.1):
+    def __init__(self, vocab_size: int, block_size: int, n_layer: int = 4, n_head: int = 4, n_embd: int =256, dropout: float = 0.1):
         super().__init__()
         self.vocab_size = vocab_size
         self.block_size = block_size
@@ -14,7 +14,7 @@ class RewardModel(nn.Module):
         self.pos_emb = nn.Embedding(block_size, n_embd)
         enc_layer = nn.TransformerEncoderLayer(d_model = n_embd, nhead = n_head, dim_feedforward=4*n_embd,
                                                dropout=dropout,activation='gelu', batch_first=True)
-        self.encoder = nn.TransformerEncoder(enc_layer,num_layers=n__layer)
+        self.encoder = nn.TransformerEncoder(enc_layer,num_layers=n_layer)
         self.ln = nn.LayerNorm(n_embd)
         self.head = nn.Linear(n_embd, 1)
 
