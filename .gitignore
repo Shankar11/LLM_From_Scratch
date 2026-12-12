@@ -180,3 +180,12 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 /part_4/runs/part4-demo
+/part_4/runs
+/part_6/runs
+/part_6/runs
+/part_6/runs
+/part_6/runs
+/part_6/runs/sft-demo
+/part_6/runs/sft-demo
+/part_6/reports
+part_6/runs/sft-demo/model_last.pt
