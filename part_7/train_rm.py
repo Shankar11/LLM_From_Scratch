@@ -67,5 +67,5 @@ def main():
     }}, str(Path(args.out)/'model_last.pt'))
     print(f"Saved reward model to {args.out}/model_last.pt")
 
-if __name__ == '__main':
+if __name__ == '__main__':
     main()
