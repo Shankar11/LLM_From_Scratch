@@ -157,7 +157,7 @@ def main():
         #this step is done multiple times per batch in practice
         policy.train()
         logits_new, values_new_full, _ = policy(seq, None)
-        logp_full = torch.log_softmax(logits_new[:,:-1], dim=-1)
+        logp_full = torch.log_softmax(logits_new[:,:-1,:], dim=-1)
         labels = seq[:,1:]
         new_logp_all = logp_full.gather(-1, labels.unsqueeze(-1)).squeeze(-1)
         new_logp = new_logp_all[act_mask]
