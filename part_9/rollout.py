@@ -36,20 +36,20 @@ class RLHFTokenizer:
         if self.tok is None:
             raise RuntimeError("No Tokenizer available for RLHF.")
 
-        @property
-        def vocab_size(self) -> int:
-            return getattr(self.tok, 'vocab_size', 256)
+    @property
+    def vocab_size(self) -> int:
+        return getattr(self.tok, 'vocab_size', 256)
 
-        def encode(self, text:str) -> List[int]:
-            ids = self.tok.encode(text)
-            if isinstance(ids, torch.Tensor):
-                ids = ids.tolist()
-            return ids
+    def encode(self, text:str) -> List[int]:
+        ids = self.tok.encode(text)
+        if isinstance(ids, torch.Tensor):
+            ids = ids.tolist()
+        return ids
 
-        def decode(self, ids:List[int]) -> str:
-            if hasattr(self.tok, 'decode'):
-                return self.tok.decode(ids)
-            return bytes(ids).decode('utf-8', errors='ignore')
+    def decode(self, ids:List[int]) -> str:
+        if hasattr(self.tok, 'decode'):
+            return self.tok.decode(ids)
+        return bytes(ids).decode('utf-8', errors='ignore')
 
 #------ logprob utilities ----------
 
