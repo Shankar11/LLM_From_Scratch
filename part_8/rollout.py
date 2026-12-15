@@ -48,13 +48,14 @@ class RLHFTokenizer:
 
     def decode(self, ids: List[int]) -> str:
         if hasattr(self.tok, 'decode'):
-            return self.tok.decode('utf-8', errors='ignore')
+            return self.tok.decode(ids)
+        return bytes(ids).decode('utf-8', errors='ignore')
 
 #--- logprob utilities
 
 def shift_labels(x:torch.Tensor) -> torch.Tensor:
     #for causal LM: predict x[t+1] from x[:t]
-    return x[:,:1].contiguous()
+    return x[:,1:].contiguous()
 
 def gather_logprobs(logits: torch.Tensor, labels: torch.Tensor) -> torch.Tensor:
     """
