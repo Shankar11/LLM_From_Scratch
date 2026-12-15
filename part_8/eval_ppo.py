@@ -43,10 +43,10 @@ def score_policy(policy_ckpt: str, rm_ckpt: str, bpe_dir: str | None, n: int=16)
         ids = tok.encode(prefix)
         x = torch.tensor([ids[-tok.block_size:]], dtype=torch.long, device=device)
         with torch.no_grad():
-            yu = pol.generate(x, max_new_tokens=128, temperature=0.2, top_k=50)
+            y = pol.generate(x, max_new_tokens=128, temperature=0.2, top_k=50)
             y_old = ref.generate(x, max_new_tokens=128, temperature=0.2, top_k=50)
         resp = tok.decode(y[0].tolist()[len(ids[-tok.block_size:]):])
-        resp_old = tok.decode(y_old[0].tolist(){len(ids[-tok.block_size:]):})
+        resp_old = tok.decode(y_old[0].tolist()[len(ids[-tok.block_size:]):])
 
         #compute RM reward on foramtted full text
         from part_6.formatters import Example, format_example
