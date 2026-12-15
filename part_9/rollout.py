@@ -21,7 +21,7 @@ from part_6.formatters import Example, format_example, format_prompt_only
 
 #---- tokenizer helpers ---------
 class RLHFTokenizer:
-    def __init__(self, block_size: int, bpe_dir: str | None, vocab_size: int = 8000):
+    def __init__(self, block_size: int, bpe_dir: str | None = None, vocab_size: int = 8000):
         self.block_size = block_size
         self.tok = None
         if _HAS_BPE:
@@ -49,7 +49,7 @@ class RLHFTokenizer:
         def decode(self, ids:List[int]) -> str:
             if hasattr(self.tok, 'decode'):
                 return self.tok.decode(ids)
-            return bytes(ids).decode('utf-8', error='ignore')
+            return bytes(ids).decode('utf-8', errors='ignore')
 
 #------ logprob utilities ----------
 
