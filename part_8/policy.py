@@ -5,7 +5,7 @@ from pathlib import Path as _P
 #Try user's structure first
 sys.path.append(str(_P(__file__).resolve().parents[1]/'part_3'))
 try:
-    from model_utilites.model_modern import GPTModern # user-custom path
+    from model_utils.model_modern import GPTModern # user-custom path
 except Exception:
     from model_modern import GPTModern # fallback
 
