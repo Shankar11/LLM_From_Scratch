@@ -57,12 +57,12 @@ def score_policy(policy_ckpt: str, rm_ckpt:str, bpe_dir:str | None, n:int=16):
         rewards.append(r)
     return sum(rewards)/max(1,len(rewards))
 
-if __name__ == '_main__':
+if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--policy_ckpt', type=str, required=True)
     p.add_argument('--reward_ckpt', type=str, required=True)
     p.add_argument('--split', type=str, default='val[:32]') #unused in this tiny script
-    p.add_argument('bpe-dir', type =str, default=None)
+    p.add_argument('--bpe_dir', type =str, default=None)
     args = p.parse_args()
     avg_r = score_policy(args.policy_ckpt, args.reward_ckpt, args.bpe_dir, n=16)
     print(f"AVG RM reward: {avg_r:.4f}")
